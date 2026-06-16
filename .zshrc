@@ -28,6 +28,17 @@ alias egrep='egrep --color=auto'
 
 # 4. Historial
 # --------------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt APPEND_HISTORY          # Anexar en vez de sobrescribir
+setopt INC_APPEND_HISTORY      # Escribir cada comando al instante
+setopt SHARE_HISTORY           # Compartir historial entre sesiones
+setopt HIST_IGNORE_DUPS        # No guardar duplicados consecutivos
+setopt HIST_IGNORE_ALL_DUPS    # Borrar duplicados antiguos
+setopt HIST_REDUCE_BLANKS      # Quitar espacios sobrantes
+setopt HIST_IGNORE_SPACE       # No guardar comandos con espacio inicial
+
 bindkey "\e[A" history-beginning-search-backward
 bindkey "\e[B" history-beginning-search-forward
 
@@ -51,3 +62,7 @@ fi
 # 6. Inicializar el Prompt (Starship)
 # --------------------------------------------------------------------
 eval "$(starship init zsh)"
+
+# 7. Completado de NVM
+# --------------------------------------------------------------------
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
