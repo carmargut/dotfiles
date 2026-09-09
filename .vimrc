@@ -1,3 +1,8 @@
+" Codificacion UTF-8 (no partir multibyte al editar en sesiones ssh con locale
+" no-UTF-8)
+set encoding=utf-8
+set fileencodings=utf-8,latin1
+
 filetype plugin indent on
 syntax on
 

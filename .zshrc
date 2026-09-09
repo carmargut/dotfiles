@@ -1,3 +1,13 @@
+# 0. Locale UTF-8 (arriba del todo)
+# --------------------------------------------------------------------
+# Fuerza UTF-8 en todo. Sin esto, macOS Terminal reenvia por ssh un LC_CTYPE
+# roto -> el server cae a locale C y git/less/vim muestran <XX> o mojibake en
+# acentos y caracteres multibyte. Ambos hosts (mac + homelab/vps) tienen
+# en_US.UTF-8. LESSCHARSET arregla el pager de git.
+export LANG="en_US.UTF-8"
+export LC_ALL="en_US.UTF-8"
+export LESSCHARSET="utf-8"
+
 # 1. Rutas del Sistema (Siempre arriba del todo)
 # --------------------------------------------------------------------
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
