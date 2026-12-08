@@ -13,6 +13,10 @@ export LESSCHARSET="utf-8"
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 export NVM_DIR="$HOME/.nvm"
 
+# GPG: en qué terminal pedir la contraseña de la clave. Sin esto, al firmar un commit
+# por ssh falla con "Inappropriate ioctl for device".
+export GPG_TTY=$(tty)
+
 # 2. Cargar NVM de forma perezosa (Evita que la terminal se quede colgada)
 # --------------------------------------------------------------------
 if [ -s "/opt/homebrew/opt/nvm/nvm.sh" ]; then
